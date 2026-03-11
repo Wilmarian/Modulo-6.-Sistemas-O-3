@@ -1,0 +1,28 @@
+Practica 1
+dnf install gnupg2 -y
+date
+mkdir Maria
+cd Maria
+
+gpg2 -c Dila.txt
+
+cat di.txt.gpg
+
+rm Dila.txt
+gpg2 -d di.txt.gpg
+
+gpg2 -o Dila_recuperado.txt -d di.txt.gpg
+
+
+gpg2 --full-generate-key
+
+# Encriptar usando el usuario Marian
+gpg2 -e -r Marian Dila_recuperado.txt
+
+
+gpg2 -o Dila_final.txt -d di_recuperado.txt.gpg
+
+ls -l
+
+cat mari_final.txt
+

@@ -1,0 +1,87 @@
+Practica 2
+# Ver IP del servidor
+
+ip a
+
+# Instalar HTTP (Apache)
+
+sudo dnf install httpd -y
+sudo systemctl start httpd
+sudo systemctl enable httpd
+systemctl status httpd
+
+# Instalar FTP
+
+sudo dnf install vsftpd -y
+sudo systemctl start vsftpd
+sudo systemctl enable vsftpd
+systemctl status vsftpd
+
+# Verificar SSH
+
+systemctl status sshd
+sudo systemctl start sshd
+sudo systemctl enable sshd
+
+# Ver puertos abiertos
+
+ss -tuln
+
+# Bloquear puertos con IP Tables
+
+sudo iptables -A INPUT -p tcp --dport 80 -j DROP
+sudo iptables -A INPUT -p tcp --dport 21 -j DROP
+sudo iptables -A INPUT -p tcp --dport 22 -j DROP
+
+# Ver reglas de iptables
+
+sudo iptables -L -n
+
+# Habilitar nuevamente los puertos (eliminar reglas)
+
+sudo iptables -D INPUT -p tcp --dport 80 -j DROP
+sudo iptables -D INPUT -p tcp --dport 21 -j DROP
+sudo iptables -D INPUT -p tcp --dport 22 -j DROP
+
+# Ver reglas nuevamente
+
+sudo iptables -L
+
+# Verificar firewalld
+
+sudo systemctl status firewalld
+
+# Activar firewalld si no está activo
+
+sudo systemctl start firewalld
+sudo systemctl enable firewalld
+
+# Bloquear puertos con firewall-cmd
+
+sudo firewall-cmd --permanent --remove-port=80/tcp
+sudo firewall-cmd --permanent --remove-port=21/tcp
+sudo firewall-cmd --permanent --remove-port=22/tcp
+
+# Aplicar cambios
+
+sudo firewall-cmd --reload
+
+# Ver puertos del firewall
+
+firewall-cmd --list-ports
+
+# Habilitar nuevamente los puertos
+
+sudo firewall-cmd --permanent --add-port=80/tcp
+sudo firewall-cmd --permanent --add-port=21/tcp
+sudo firewall-cmd --permanent --add-port=22/tcp
+
+# Aplicar cambios
+
+sudo firewall-cmd --reload
+
+# Verificar nuevamente
+
+firewall-cmd --list-ports
+
+
